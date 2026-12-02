@@ -1,19 +1,6 @@
 services:
   # Clona el repo y copia ./src al volumen compartido. Se ejecuta en cada (re)despliegue y termina.
-  git-sync:
-    image: alpine/git:latest
-    container_name: ejemplo-git-sync
-    restart: "no"
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        set -e
-        rm -rf /tmp/repo
-        git clone --depth 1 https://github.com/pabloglezs/EjemploDespliegueContinuo.git /tmp/repo
-        find /site -mindepth 1 -delete
-        cp -r /tmp/repo/src/. /site/
-    volumes:
-      - site:/site
+  
 
   web:
     image: nginx:alpine
