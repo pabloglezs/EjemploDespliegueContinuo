@@ -1,6 +1,4 @@
 services:
-  # Clona el repo y copia ./src al volumen compartido. Se ejecuta en cada (re)despliegue y termina.
-  
 
   web:
     image: nginx:alpine
