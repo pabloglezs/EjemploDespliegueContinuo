@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo Despliegue Continuo</title>
+  <style>
+    body { font-family: sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f0f4f8; }
+    main { background: #fff; padding: 2rem 3rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.1); text-align: center; }
+    #version { color: #0b7285; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Despliegue continuo con Portainer</h1>
+    <p>Versión: <span id="version">cargando...</span></p>
+    <p id="fecha"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: ejemplo-despliegue-continuo
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      # Los ficheros estáticos se sirven directamente desde el repositorio
+      - ./src:/usr/share/nginx/html:ro
