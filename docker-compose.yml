@@ -9,7 +9,7 @@ services:
       - |
         set -e
         rm -rf /tmp/repo
-        git clone --depth 1 https://https://github.com/pabloglezs/EjemploDespliegueContinuo.git /tmp/repo
+        git clone --depth 1 https://github.com/pabloglezs/EjemploDespliegueContinuo.git /tmp/repo
         find /site -mindepth 1 -delete
         cp -r /tmp/repo/src/. /site/
     volumes:
