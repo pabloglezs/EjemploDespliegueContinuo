@@ -1,12 +1,32 @@
 services:
+  # Clona el repo y copia ./src al volumen compartido. Se ejecuta en cada (re)despliegue y termina.
+  git-sync:
+    image: alpine/git:latest
+    container_name: ejemplo-git-sync
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        rm -rf /tmp/repo
+        git clone --depth 1 https://https://github.com/pabloglezs/EjemploDespliegueContinuo.git /tmp/repo
+        find /site -mindepth 1 -delete
+        cp -r /tmp/repo/src/. /site/
+    volumes:
+      - site:/site
 
   web:
     image: nginx:alpine
     container_name: ejemplo-despliegue-continuo
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "${DEPLOY_PORT}:80"
+    depends_on:
+      git-sync:
+        condition: service_completed_successfully
     volumes:
+      # Los ficheros estáticos se sirven directamente desde el repositorio
+      - ./src:/usr/share/nginx/html:ro
       - site:/usr/share/nginx/html:ro
 
 volumes:
